@@ -21,29 +21,31 @@ closed operational notes.
 
 Current skill records:
 
-- `fable-orchestrator`
-- `autonomous-finish-loop`
-- `think-work-try`
-- `one-slice-worker-cycle`
-- `two-critic-review-loop`
-- `agent-pr-validator`
-- `adversarial-reviewer`
-- `task-relative-test-gate`
-- `review-verifier`
-- `orphaned-wip-adopter`
-- `agent-dispatch-packet`
-- `peer-review-packet`
-- `fable-session-skill-miner`
-- `external-workflow-adapter`
-- `contributor-evidence-gate`
-- `instruction-drift-control`
-- `behavior-contract-harness`
-- `phase-aware-engineering-ladder`
-- `investigate-before-fix`
-- `long-run-continuity`
-- `easy-vs-right-check`
-- `periodic-retrospect`
-- `seal-both-types`
+| Skill | When to use | Why it matters |
+| --- | --- | --- |
+| [fable-orchestrator](skills/fable-orchestrator/SKILL.md) | Running many PRs with several agents | Keeps parallel work coordinated and merge-safe |
+| [autonomous-finish-loop](skills/autonomous-finish-loop/SKILL.md) | When reversible work remains | Prevents stopping on plans, promises, or tool noise |
+| [think-work-try](skills/think-work-try/SKILL.md) | One risky implementation slice | Forces investigate -> build -> prove |
+| [one-slice-worker-cycle](skills/one-slice-worker-cycle/SKILL.md) | Giving one agent a narrow task | Prevents vague broad PRs |
+| [two-critic-review-loop](skills/two-critic-review-loop/SKILL.md) | Reviewing non-trivial PRs | Splits test review from code review |
+| [agent-pr-validator](skills/agent-pr-validator/SKILL.md) | Checking an agent-made PR | Compares claims to real diff and CI |
+| [adversarial-reviewer](skills/adversarial-reviewer/SKILL.md) | Before trusting a change | Finds the strongest real objection |
+| [task-relative-test-gate](skills/task-relative-test-gate/SKILL.md) | Verifying tests themselves | Stops fake-green tests |
+| [review-verifier](skills/review-verifier/SKILL.md) | After a reviewer gives a verdict | Catches stale or wrong review feedback |
+| [orphaned-wip-adopter](skills/orphaned-wip-adopter/SKILL.md) | Salvaging abandoned agent work | Reuses good WIP instead of rebuilding |
+| [agent-dispatch-packet](skills/agent-dispatch-packet/SKILL.md) | Delegating work to an agent | Turns vague goals into scoped, testable packets |
+| [peer-review-packet](skills/peer-review-packet/SKILL.md) | Asking another model or person | Sends only clean, relevant context |
+| [fable-session-skill-miner](skills/fable-session-skill-miner/SKILL.md) | Mining agent sessions for reusable skills | Extracts procedures without leaking raw logs |
+| [external-workflow-adapter](skills/external-workflow-adapter/SKILL.md) | Importing outside workflows | Keeps useful ideas and rejects bad assumptions |
+| [contributor-evidence-gate](skills/contributor-evidence-gate/SKILL.md) | Reviewing public contributions | Requires narrow scope and current proof |
+| [instruction-drift-control](skills/instruction-drift-control/SKILL.md) | Keeping agent guides in sync | Prevents stale canonical instructions |
+| [behavior-contract-harness](skills/behavior-contract-harness/SKILL.md) | Testing agent behavior changes | Turns style claims into measurable contracts |
+| [phase-aware-engineering-ladder](skills/phase-aware-engineering-ladder/SKILL.md) | Matching rigor to project phase | Keeps the security floor while scaling gates |
+| [investigate-before-fix](skills/investigate-before-fix/SKILL.md) | Before fixing a delicate diagnosis | Avoids patching the wrong cause |
+| [long-run-continuity](skills/long-run-continuity/SKILL.md) | Work crosses session boundaries | Persists queue, PRs, and residuals |
+| [easy-vs-right-check](skills/easy-vs-right-check/SKILL.md) | Before choosing the convenient step | Keeps work aimed at the real task |
+| [periodic-retrospect](skills/periodic-retrospect/SKILL.md) | On stalls or periodic review | Recovers dropped threads and repeated patterns |
+| [seal-both-types](skills/seal-both-types/SKILL.md) | Designing typed acceptance contracts | Prevents unchecked values from bypassing validation |
 
 ## Install
 
