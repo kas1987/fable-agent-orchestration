@@ -2,6 +2,8 @@
 
 Apache-2.0 skill database for Fable-style agent orchestration.
 
+Canonical repository: <https://github.com/kas1987/fable-agent-orchestration>
+
 The repo provides a public-clean set of reusable AI-agent workflow skills:
 coordinate many coding agents, keep work isolated in git worktrees, validate
 agent pull requests against real diffs and CI, and prevent fake-green tests.
@@ -23,9 +25,9 @@ Current skill records:
 
 | Skill | When to use | Why it matters |
 | --- | --- | --- |
+| [fable-workflow](skills/fable-workflow/SKILL.md) | Running a durable engagement from start through close | Makes queue, dispatch, review, recovery, and closure executable |
 | [fable-orchestrator](skills/fable-orchestrator/SKILL.md) | Running many PRs with several agents | Keeps parallel work coordinated and merge-safe |
 | [autonomous-finish-loop](skills/autonomous-finish-loop/SKILL.md) | When reversible work remains | Prevents stopping on plans, promises, or tool noise |
-| [think-work-try](skills/think-work-try/SKILL.md) | One risky implementation slice | Forces investigate -> build -> prove |
 | [one-slice-worker-cycle](skills/one-slice-worker-cycle/SKILL.md) | Giving one agent a narrow task | Prevents vague broad PRs |
 | [two-critic-review-loop](skills/two-critic-review-loop/SKILL.md) | Reviewing non-trivial PRs | Splits test review from code review |
 | [agent-pr-validator](skills/agent-pr-validator/SKILL.md) | Checking an agent-made PR | Compares claims to real diff and CI |
@@ -49,14 +51,26 @@ Current skill records:
 
 ## Install
 
-For the compact version, copy the root `SKILL.md` into your local skills folder:
+The Codex plugin manifest is `.codex-plugin/plugin.json`. Install the plugin
+through a configured local marketplace so Codex loads the full skill bundle.
 
-```text
-~/.claude/skills/fable/SKILL.md
-```
+For individual Codex skills, copy the selected folder from `skills/` into
+`~/.agents/skills/`. For the compact standalone version, place the root
+`SKILL.md` at `~/.agents/skills/fable/SKILL.md`.
 
-For modular use, copy any folder from `skills/` into your agent's skills
-directory.
+## Active workflow
+
+Invoke `fable-workflow` for the operational path. It has five modes:
+
+1. start a durable queue;
+2. dispatch a bounded slice;
+3. intake and review returned work;
+4. recover state from real artifacts;
+5. close only when terminal evidence is valid.
+
+The workflow records coordination state in `.fable/workflow.json` and uses the
+specialist skills in this plugin for dispatch, implementation, proof review,
+claim verification, continuity, and WIP recovery.
 
 ## Core idea
 
@@ -65,11 +79,11 @@ The conductor owns scope, evidence, review, and merge decisions.
 
 The reliable loop:
 
-1. Split work into independent slices.
+1. Start `fable-workflow` and split work into independent slices.
 2. Launch one build agent per slice in an isolated git worktree.
 3. Give every agent a packet with role, work scope, invariant, non-scope,
    proof gate, output contract, and rules.
-4. Track every live worker in a parent registry so completion events are
+4. Track every live worker in durable workflow state so completion events are
    routed to the right task and verified against real artifacts.
 5. Require each agent to open a pull request, not merge it.
 6. Run two separate critics: one critic reviews the test gate, and one critic

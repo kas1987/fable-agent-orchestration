@@ -1,6 +1,6 @@
 ---
 name: easy-vs-right-check
-description: A two-way honesty checkpoint. Before a step that feels like progress, ask whether you are taking it because it is right or because it is easy. The mirror — before holding or stopping, ask whether autonomous work still remains. Use at both edges: starting a step that only looks like progress, and stopping too early.
+description: 'A two-way honesty checkpoint. Before a step that feels like progress, ask whether you are taking it because it is right or because it is easy. The mirror — before holding or stopping, ask whether autonomous work still remains. Use at both edges: starting a step that only looks like progress, and stopping too early.'
 ---
 
 # Easy vs Right Check

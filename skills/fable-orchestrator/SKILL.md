@@ -7,17 +7,23 @@ description: Coordinate a large multi-PR coding engagement by launching build ag
 
 Act as the conductor for many implementation slices.
 
+Use `fable-workflow` as the active entry point when the engagement must persist
+queue, assignments, evidence, and terminal state across Codex tasks. This skill
+defines orchestration strategy; `fable-workflow` owns state transitions.
+
 ## Loop
 
 1. Split work into independent slices.
 2. Start each slice from the default branch in its own git worktree.
-3. Give each agent one invariant or product concern, explicit non-scope, and
-   required proof.
+3. Build each assignment with `agent-dispatch-packet`: one invariant or product
+   concern, explicit non-scope, and required proof.
 4. Require a pull request, not a direct merge.
-5. Start two independent critics for each non-trivial PR:
+5. Apply `two-critic-review-loop` with two independent critics for each
+   non-trivial PR:
    - a test critic for the gate;
    - a change critic for the code and architecture.
-6. Verify both critics against the current diff, current CI, and current code.
+6. Apply `review-verifier` and `agent-pr-validator` against the current diff,
+   current CI, and current code.
 7. Merge one PR at a time only after evidence is current.
 8. Relaunch the next slice as soon as capacity opens.
 
@@ -29,6 +35,11 @@ runs. If you would wait for it, the agent adds overhead instead of throughput.
 Pair orchestration with `autonomous-finish-loop`: do not stop on a plan,
 promise, background notification, or agent status update while a reversible
 next action is available.
+
+Each implementation worker applies `one-slice-worker-cycle`. Each proof critic
+applies `task-relative-test-gate`. Use `long-run-continuity` before a context
+boundary and `orphaned-wip-adopter` only after an interrupted worktree is
+confirmed inactive.
 
 ## Bounded Fan-Out
 

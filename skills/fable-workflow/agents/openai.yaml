@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fable Workflow"
+  short_description: "Run a Fable engagement from start to close"
+  default_prompt: "Use $fable-workflow to start and run this multi-slice coding engagement."

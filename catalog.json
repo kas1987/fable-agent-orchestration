@@ -13,6 +13,13 @@
   ],
   "skills": [
     {
+      "id": "fable-workflow",
+      "path": "skills/fable-workflow/SKILL.md",
+      "role": "active workflow coordinator",
+      "trigger": "a multi-slice coding engagement needs durable start, dispatch, review, recovery, and close transitions",
+      "primary_gate": "state validates and every terminal slice has current evidence"
+    },
+    {
       "id": "fable-orchestrator",
       "path": "skills/fable-orchestrator/SKILL.md",
       "role": "outer-loop coordinator",
@@ -25,13 +32,6 @@
       "role": "turn-completion discipline",
       "trigger": "safe reversible work remains after a plan, tool event, CI event, or agent completion",
       "primary_gate": "real artifact or gate checked before final report; only external gates stop the turn"
-    },
-    {
-      "id": "think-work-try",
-      "path": "skills/think-work-try/SKILL.md",
-      "role": "single-slice worker cycle",
-      "trigger": "one delicate slice needs investigation, narrow implementation, and falsification proof",
-      "primary_gate": "think hazards named, work narrow, try proof passes"
     },
     {
       "id": "one-slice-worker-cycle",

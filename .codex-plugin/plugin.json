@@ -1,0 +1,36 @@
+{
+  "name": "fable-agent-orchestration",
+  "version": "0.2.0",
+  "description": "Active, durable workflows for orchestrating coding agents, validating their work, and keeping multi-PR delivery evidence-driven.",
+  "author": {
+    "name": "Fable Agent Orchestration Contributors",
+    "url": "https://github.com/kas1987"
+  },
+  "homepage": "https://github.com/kas1987/fable-agent-orchestration",
+  "repository": "https://github.com/kas1987/fable-agent-orchestration.git",
+  "license": "Apache-2.0",
+  "keywords": [
+    "agent-orchestration",
+    "multi-agent",
+    "code-review",
+    "pull-requests",
+    "testing"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Fable Agent Orchestration",
+    "shortDescription": "Run durable coding-agent workflows with evidence gates.",
+    "longDescription": "Start, dispatch, review, recover, and close multi-slice coding engagements with durable state, bounded agent packets, independent validation, and serialized merges on current evidence.",
+    "developerName": "Fable Agent Orchestration Contributors",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Start a durable Fable workflow for this coding engagement.",
+      "Dispatch and track the next bounded Fable slice.",
+      "Recover or review the current Fable workflow state."
+    ]
+  }
+}

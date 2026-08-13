@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/sherlockholmesyes/fable-agent-orchestration/schemas/skill-record.schema.json",
+  "$id": "https://github.com/kas1987/fable-agent-orchestration/schemas/skill-record.schema.json",
   "title": "Fable Skill Catalog",
   "type": "object",
   "required": [

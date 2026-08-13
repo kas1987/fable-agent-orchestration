@@ -1,6 +1,6 @@
 ---
 name: two-critic-review-loop
-description: Validate an agent pull request with two separate critics: one test critic for the proof gate and one adversarial change critic for the implementation. Use before merging non-trivial agent-generated PRs or release claims.
+description: 'Validate an agent pull request with two separate critics: one test critic for the proof gate and one adversarial change critic for the implementation. Use before merging non-trivial agent-generated PRs or release claims.'
 ---
 
 # Two Critic Review Loop
